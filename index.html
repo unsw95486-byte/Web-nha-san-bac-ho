@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mô hình tái hiện “Dấu ấn Hồ Chí Minh - Sáng tạo từ lịch sử”</title>
+<meta name="description" content="Gian trưng bày mô hình Nhà sàn Bác Hồ do học sinh thực hiện.">
+<meta name="theme-color" content="#405B40">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Merriweather:wght@700&display=swap">
+<style>
+/* ===== 1. TOKENS – bảng màu & font theo Design System ===== */
+:root{
+  --primary:#405B40; --secondary:#82966A; --bg:#F3F5EB; --accent:#405B40;
+  --surface:#D5DFC8; --text:#263B2C;
+  --muted:rgba(38,59,44,.78); --line:rgba(64,91,64,.28); --tint:rgba(213,223,200,.55);
+  --r:10px; --nav:52px;
+  --head:"Merriweather",Georgia,serif;
+  --body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav);-webkit-text-size-adjust:100%}
+body{font:400 16px/1.7 var(--body);color:var(--text);background:var(--bg);overflow-x:clip}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+.ic{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round} /* Lucide, nét 1.5px */
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* ===== 2. ẢNH CHỜ – khung tự hiện khi chưa có file ảnh ===== */
+.ph{position:relative;overflow:hidden;aspect-ratio:4/3;border-radius:var(--r);background:var(--tint)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph.is-missing{border:1.5px dashed var(--line)}
+.ph.is-missing::before{content:"Ảnh chờ · " attr(data-name);position:absolute;inset:0;display:grid;place-items:center;padding:12px;text-align:center;font-size:12px;color:var(--muted)}
+
+/* ===== 3. THANH ĐIỀU HƯỚNG ===== */
+.nav{position:sticky;top:0;z-index:20;height:var(--nav);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px;background:rgba(243,245,235,.96);border-bottom:1px solid var(--line)}
+.nav b{display:none;font:700 14px var(--head)}
+.nav ul{display:flex;flex:1;justify-content:space-around;list-style:none;padding:0}
+.nav a{display:block;padding:14px 6px;font-size:13px;font-weight:500;text-decoration:none;color:var(--muted);border-bottom:2px solid transparent}
+.nav a.on{color:var(--accent);border-color:var(--accent)}
+@media(min-width:640px){.nav{padding:0 24px}.nav b{display:block}.nav ul{flex:none;gap:12px}.nav a{font-size:14px;padding:14px 10px}}
+
+/* ===== 4. SECTION 01 – HERO ===== */
+.hero{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:calc(100svh - var(--nav));background:var(--primary);color:var(--bg)}
+.hero>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(38,59,44,.25),rgba(38,59,44,.9) 80%)}
+.hero.is-missing .hero__note{display:block}
+.hero__note{display:none;position:absolute;top:14px;left:20px;font-size:12px;opacity:.7}
+.hero__in{width:100%;max-width:760px;padding:96px 20px 40px}
+.eyebrow{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.hero .eyebrow{opacity:.85}
+h1{margin:12px 0 16px;font:700 clamp(25px,7vw,44px)/1.3 var(--head)}
+.hero p{max-width:60ch;opacity:.95}
+.hero__meta{margin-top:16px;font-size:14px;opacity:.85}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin-top:24px;padding:0 24px;border-radius:8px;background:var(--accent);color:var(--bg);font-weight:600;text-decoration:none}
+
+/* ===== 5. KHUNG SECTION DÙNG CHUNG ===== */
+.sec{max-width:1040px;margin:0 auto;padding:64px 20px}
+.band{background:var(--tint)}
+.sec .eyebrow{color:var(--accent)}
+h2{margin:8px 0 12px;font:700 clamp(22px,5.5vw,32px)/1.35 var(--head)}
+.lead{max-width:62ch;color:var(--muted)}
+.rule{width:48px;height:2px;margin:16px 0 0;background:var(--accent);border:0}
+.rv{opacity:1}
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.js .rv.in{opacity:1;transform:none}
+
+/* ===== 6. SECTION 02 – CÂU CHUYỆN ===== */
+.stories{margin-top:32px}
+.story{display:grid;gap:16px;padding:28px 0;border-top:1px solid var(--line)}
+.story__n{font:700 13px var(--head);letter-spacing:.1em;color:var(--accent)}
+.story h3{margin:2px 0 8px;font:700 19px/1.45 var(--head)}
+.story p{font-size:15.5px;color:var(--muted)}
+.src{margin-top:12px;padding:16px 18px;border-left:3px solid var(--secondary);background:var(--tint);border-radius:0 var(--r) var(--r) 0;font-size:14px;color:var(--muted)}
+.src a{color:var(--primary);font-weight:500}
+@media(min-width:760px){.story{grid-template-columns:1fr 1fr;gap:40px;align-items:center}.story:nth-child(even) .ph{order:2}}
+
+/* ===== 7. SECTION 03 – KIẾN TRÚC (TAB) ===== */
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
+.fact{padding:12px 14px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);font-size:13px;color:var(--muted);line-height:1.5}
+.fact strong{display:block;font-size:14.5px;color:var(--secondary)}
+@media(min-width:800px){.facts{grid-template-columns:repeat(4,1fr)}}
+.tabs{display:flex;gap:8px;margin:28px 0 20px}
+.tab{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:1.5px solid var(--primary);border-radius:8px;background:transparent;font-weight:600;font-size:15px;cursor:pointer}
+.tab[aria-selected=true]{background:var(--primary);color:var(--bg)}
+.panel{display:grid;gap:20px;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.frame{padding:8px;background:var(--bg);border:1.5px solid var(--primary);border-radius:14px}
+.frame .ph{border-radius:8px}
+.frame figcaption{padding:8px 4px 2px;font-size:13px;color:var(--muted)}
+.cards{display:grid;gap:12px}
+.card{padding:16px 18px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r)}
+.card h4{display:flex;align-items:center;gap:8px;font:600 15px var(--body);color:var(--secondary)}
+.card p{margin-top:6px;font-size:14.5px;line-height:1.6;color:var(--muted)}
+.card dl{margin-top:8px;font-size:14px;color:var(--muted)}
+.card dt{display:inline;font-weight:600;color:var(--text)}
+.card dd{display:inline}
+.card dd::after{content:"";display:block}
+.mt{margin-top:16px}
+@media(min-width:800px){.panel{grid-template-columns:1.1fr 1fr;align-items:start}}
+
+/* ===== 8. SECTION 04 – HÀNH TRÌNH & GALLERY ===== */
+.steps{list-style:none;padding:0;margin-top:28px;counter-reset:s}
+.steps li{position:relative;padding:0 0 22px 46px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--accent);color:var(--bg);font:600 14px var(--body)}
+.steps li::after{content:"";position:absolute;left:15px;top:38px;bottom:6px;width:1.5px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps b{font:700 16px var(--head)}
+.steps p{font-size:14.5px;color:var(--muted)}
+@media(min-width:800px){.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.steps li{padding:46px 0 0}.steps li::after{left:40px;right:-20px;top:15px;bottom:auto;width:auto;height:1.5px}}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:20px}
+.grid figure{margin:0}
+.grid button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.grid .ph{aspect-ratio:1/1}
+.grid .wide{grid-column:span 2}
+.grid .wide .ph{aspect-ratio:16/9}
+.grid figcaption{padding:6px 2px 0;font-size:12.5px;line-height:1.45;color:var(--muted)}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:14px}}
+
+/* ===== 9. LIGHTBOX ===== */
+.lb{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;padding:60px 12px 24px;background:rgba(38,59,44,.95)}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:calc(100svh - 160px);object-fit:contain;border-radius:6px}
+.lb p{margin-top:12px;max-width:60ch;text-align:center;font-size:14px;color:var(--bg)}
+.lb button{position:absolute;display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:rgba(243,245,235,.16);color:var(--bg);cursor:pointer}
+.lb__x{top:8px;right:8px}
+.lb__p{left:8px;top:50%;margin-top:-24px}
+.lb__n{right:8px;top:50%;margin-top:-24px}
+
+/* ===== 10. FOOTER ===== */
+.foot{padding:48px 20px 32px;text-align:center;background:var(--primary);color:var(--bg);border-top:4px solid var(--secondary)}
+.foot h2{margin:0 0 12px;font-size:18px;line-height:1.5}
+.foot p{margin-top:6px;font-size:14px;opacity:.9}
+.foot .thanks{max-width:52ch;margin:20px auto 0;padding-top:20px;border-top:1px solid rgba(243,245,235,.25)}
+
+/* ===== 11. GIAO DIỆN THÂN THIỆN & ĐIỂM NHẤN TƯƠNG PHẢN ===== */
+:root{--r:16px;--shadow:0 8px 22px rgba(38,59,44,.14)}
+/* Hero: tranh minh hoạ + bo góc dưới */
+.hero{flex-direction:column;justify-content:flex-end;align-items:stretch;border-radius:0 0 32px 32px;overflow:hidden}
+.hero__art{flex:1;display:grid;place-items:center;padding:28px 20px 0}
+.hero__art svg{width:min(76vw,360px);height:auto}
+.hero.has-photo .hero__art{display:none}
+.hero__in{margin:0 auto}
+h1 em{font-style:normal;background:linear-gradient(transparent 60%,rgba(130,150,106,.7) 0);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.chip{display:inline-block;margin:0 8px 8px 0;padding:4px 14px;border:1px solid rgba(243,245,235,.5);border-radius:999px;font-size:13px}
+.hero__meta{margin-top:16px}
+.btn{border-radius:999px;box-shadow:0 6px 16px rgba(38,59,44,.35)}
+.hero .btn{background:var(--bg);color:var(--primary)} /* nút trên nền hero xanh: nền kem để nổi bật */
+.btn .ic{animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(3px)}}
+/* Tiêu đề: nhãn tròn + gạch nhấn đỏ gạch */
+.sec .eyebrow{display:inline-block;padding:4px 14px;border-radius:999px;background:var(--accent);color:var(--bg);font-size:11.5px}
+.hl{background:linear-gradient(transparent 62%,rgba(130,150,106,.5) 0)}
+/* Câu chuyện: thẻ bo tròn, số trong chấm xanh */
+.stories{display:grid;gap:16px}
+.story{margin:0;padding:16px;border:0;border-radius:var(--r);background:var(--surface)}
+.story:nth-child(even){background:var(--tint)}
+.story .ph{border-radius:12px}
+.story__n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--primary);color:var(--bg);letter-spacing:0}
+/* Mô hình: nền #D5DFC8, thẻ nền kem nổi lên */
+.band{background:var(--surface);color:var(--text)}
+.band .frame{box-shadow:var(--shadow)}
+.card{box-shadow:0 2px 8px rgba(38,59,44,.08)}
+.card h4{color:var(--accent)}
+.fact strong{color:var(--accent)}
+/* Hành trình & gallery */
+.grid .ph{box-shadow:var(--shadow);border-radius:14px}
+.foot{border-radius:32px 32px 0 0}
+
+/* ===== Bổ sung: chú thích ảnh Câu chuyện + thành viên ở footer ===== */
+.story__fig{margin:0}
+.story__fig figcaption{padding:8px 4px 0;font-size:13px;line-height:1.5;color:var(--muted)}
+.members{max-width:52ch;margin:20px auto 0;padding-top:20px;border-top:1px solid rgba(243,245,235,.25);text-align:left}
+.members h3{margin:0 0 8px;font-size:15px;text-align:center}
+.members ul{list-style:none;margin:0;padding:0}
+.members li{display:grid;gap:2px;padding:10px 0;border-bottom:1px solid rgba(243,245,235,.15);font-size:14px}
+.members li:last-child{border-bottom:0}
+.members b{font-weight:600}
+.members span{opacity:.85}
+@media(min-width:560px){.members li{grid-template-columns:1fr 1.4fr;gap:16px}}
+</style>
+</head>
+<body>
+
+<!-- Bộ icon Lucide (inline, nét 1.5px) – dùng: <svg class="ic"><use href="#i-down"/></svg> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+</defs></svg>
+
+<nav class="nav" aria-label="Điều hướng chính">
+  <b>Nhà sàn Bác Hồ</b>
+  <ul>
+    <li><a href="#trang-chu">Trang chủ</a></li>
+    <li><a href="#cau-chuyen">Câu chuyện</a></li>
+    <li><a href="#mo-hinh">Mô hình</a></li>
+    <li><a href="#hanh-trinh">Hành trình</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- ===== SECTION 01 – TRANG CHỦ ===== -->
+<section id="trang-chu" class="hero">
+  <img src="images/01-hero-mo-hinh-nha-san-bac-ho.jpg" alt="Mô hình Nhà sàn Bác Hồ do học sinh thực hiện" fetchpriority="high" decoding="async" hidden>
+  <div class="hero__in">
+    <p class="eyebrow">Gian trưng bày · <span data-site="school">THPT TRUNG PHÚ</span></p>
+    <h1>Mô Hình Tái Hiện <em>“Dấu Ấn Hồ Chí Minh - Sáng Tạo Từ Lịch Sử”</em></h1>
+    <p>Giữa Thủ đô có một ngôi nhà gỗ nhỏ, mái ngói, mành tre, nơi vị Chủ tịch nước chọn sống bình dị như một người dân. Ngôi nhà sàn ấy gợi nhớ những năm tháng chiến khu Việt Bắc và lặng lẽ nhắn nhủ về lối sống thanh cao, giản dị mà không tuềnh toàng. Mô hình này là cách chúng em gìn giữ và kể lại câu chuyện đó bằng chính đôi tay mình.</p>
+    <p class="hero__meta"><span class="chip">Lớp <span data-site="className">12TN10</span></span></p>
+    <a class="btn" href="#cau-chuyen">Khám phá ngay <svg class="ic"><use href="#i-down"/></svg></a>
+  </div>
+</section>
+
+<!-- ===== SECTION 02 – CÂU CHUYỆN (tóm lược từ nhasanbacho.vn, 24/9/2009) ===== -->
+<section id="cau-chuyen" class="sec">
+  <p class="eyebrow">02 · Câu chuyện</p>
+  <h2>Vì sao Bác chọn một <span class="hl">ngôi nhà sàn</span>?</h2>
+  <p class="lead">Từ ước nguyện giản dị năm 1946 đến ngôi nhà gỗ bên hồ nước, mỗi chặng đường đều cho thấy phong cách của một nhà văn hoá lớn.</p>
+  <hr class="rule">
+
+  <div class="stories">
+    <!-- Mỗi câu chuyện: 1 ảnh + 1 tiêu đề + 1 đoạn. Thay ảnh bằng ảnh tư liệu (Bác sống, làm việc tại nhà sàn). -->
+    <article class="story rv">
+      <figure class="story__fig"><div class="ph" data-name="images/cau-chuyen-1.jpg"><img src="images/02-cau-chuyen-mat-tien-nha-san.jpg" alt="Chủ tịch Hồ Chí Minh" loading="lazy" decoding="async"></div><figcaption>Mặt tiền nhà sàn của Bác.</figcaption></figure>
+      <div><span class="story__n">01</span>
+        <h3>Một “nhà nho nhỏ” nơi non xanh nước biếc</h3>
+        <p>Tháng 1/1946, trả lời các nhà báo nước ngoài, Chủ tịch Hồ Chí Minh nói Người không màng công danh phú quý. Điều Người khao khát tột bậc là nước nhà độc lập, dân được tự do, ai cũng có cơm ăn áo mặc và được học hành. Riêng mình, Người chỉ mong một mái nhà nhỏ giữa cảnh thiên nhiên để câu cá, trồng hoa, làm bạn với các cụ già hái củi và em nhỏ chăn trâu.</p></div>
+    </article>
+    <article class="story rv">
+      <figure class="story__fig"><div class="ph" data-name="images/cau-chuyen-2.jpg"><img src="images/03-cau-chuyen-nha-54.jpg" alt="Khu Phủ Chủ tịch" loading="lazy" decoding="async"></div><figcaption>Nhà 54 của người thợ điện Bác từng ở.</figcaption></figure>
+      <div><span class="story__n">02</span>
+        <h3>Từ chối dinh thự, chọn căn nhà người thợ điện</h3>
+        <p>Sau kháng chiến chống Pháp, Bác cùng Trung ương Đảng trở lại Thủ đô. Đất nước đã độc lập nhưng kinh tế còn nghèo, đời sống nhân dân còn nhiều khó khăn, nên Người không muốn có mức sống cách biệt với đồng bào. Người từ chối ở dinh thự của Toàn quyền Đông Dương cũ và chọn căn nhà nhỏ của người thợ điện, nay là di tích Nhà 54.</p></div>
+    </article>
+    <article class="story rv">
+      <figure class="story__fig"><div class="ph" data-name="images/cau-chuyen-3.jpg"><img src="images/04-cau-chuyen-nha-san-viet-bac.jpg" alt="Nhà sàn Việt Bắc" loading="lazy" decoding="async"></div><figcaption>Ngày 6-12-1953, tại lán Tỉn Keo, xã Phú Đình, huyện Định Hóa, Chủ tịch Hồ Chí Minh chủ trì họp Bộ Chính trị quyết định mở chiến dịch Điện Biên Phủ - Ảnh tư liệu</figcaption></figure>
+      <div><span class="story__n">03</span>
+        <h3>Nhớ về nếp nhà sàn chiến khu</h3>
+        <p>Để giữ gìn sức khoẻ cho Chủ tịch và thuận tiện cho các nghi lễ ngoại giao, Trung ương đề nghị xây cho Người một ngôi nhà khác. Bác đồng ý, với mong muốn đó là ngôi nhà nhỏ theo kiểu nhà sàn của đồng bào Việt Bắc, bởi hình ảnh những ngày ở chiến khu vẫn còn nguyên trong ký ức Người. Bài viết gọi đó là sự lựa chọn đầy tình nghĩa, thuỷ chung của một nhân cách lớn.</p></div>
+    </article>
+    <article class="story rv">
+      <figure class="story__fig"><div class="ph" data-name="images/cau-chuyen-4.jpg"><img src="images/05-cau-chuyen-ngoai-canh-nha-san.jpg" alt="Nhà sàn Bác Hồ bên hồ nước" loading="lazy" decoding="async"></div><figcaption>Ngoại cảnh góc nghiêng nhà sàn của Bác.</figcaption></figure>
+      <div><span class="story__n">04</span>
+        <h3>Tháng 5/1958: ngôi nhà ra đời</h3>
+        <p>Những người thi công hiểu tâm tư của Người nên dựng nhà thật tiết kiệm: gỗ thường, mái ngói, nhìn ra hồ nước theo hướng Đông Nam. Phía trước là vườn hoa nhỏ với hàng rào râm bụt như những ngôi nhà nơi làng quê. Dù đứng giữa Hà Nội, ai nhìn vào cũng thấy bóng dáng nếp nhà sàn vùng cao và chiến khu Việt Bắc.</p></div>
+    </article>
+    <article class="story rv">
+      <figure class="story__fig"><div class="ph" data-name="images/cau-chuyen-5.jpg"><img src="images/06-cau-chuyen-bac-lam-viec-ngoai-hien.jpg" alt="Bác làm việc ngoài hiên nhà sàn" loading="lazy" decoding="async"></div><figcaption>Phòng làm việc của Bác ở tầng 2.</figcaption></figure>
+      <div><span class="story__n">05</span>
+        <h3>Văn phòng của Chủ tịch ở đâu?</h3>
+        <p>Nhà báo Australia Bớc-sét từng hỏi Bác văn phòng của Chủ tịch nằm ở đâu. Câu trả lời khiến ông kinh ngạc: trời tạnh thì Người làm việc ngoài hiên, trời mưa thì vào buồng ngủ. Bài viết xem đó là phong cách sống của một danh nhân văn hoá, mang nét riêng của tâm hồn người Việt.</p></div>
+    </article>
+    <article class="story rv">
+      <figure class="story__fig"><div class="ph" data-name="images/cau-chuyen-6.jpg"><img src="images/07-cau-chuyen-bac-lam-viec-tang-2.jpg" alt="Nhà sàn Bác Hồ" loading="lazy" decoding="async"></div><figcaption>Bác Hồ làm việc tại tầng 2 Nhà sàn trong Phủ Chủ tịch, tháng 4/1960.</figcaption></figure>
+      <div><span class="story__n">06</span>
+        <h3>Tầm vóc một nhà văn hoá lớn</h3>
+        <p>Thủ tướng Phạm Văn Đồng nhận xét ngôi nhà chỉ có vài phòng nhưng thoáng gió, tràn ánh sáng, thoảng hương hoa vườn, gợi một nếp sống thanh bạch mà tao nhã. Nhà thơ Cuba Phê-lích Rô-đrighết thấy Người chỉ dùng những thứ tối cần thiết: giường, tủ quần áo, bàn, ghế và giá sách. Suốt 11 năm cuối đời, nơi đây là chốn Bác sống và làm việc.</p></div>
+    </article>
+  </div>
+
+  <p class="src rv">Nội dung được tóm lược, diễn đạt lại từ bài “Từ nhà sàn cảm nhận về phong cách của một nhà văn hoá lớn” của Phạm Hoàng Điệp (Phòng Tuyên truyền – Giáo dục), đăng ngày 24/9/2009. Đọc bài gốc tại <a href="https://nhasanbacho.vn/bai-viet/tu-nha-san-cam-nhan-ve-phong-cach-cua-mot-nha-van-hoa-lon-475/" target="_blank" rel="noopener">nhasanbacho.vn</a>.</p>
+</section>
+
+<!-- ===== SECTION 03 – MÔ HÌNH & KIẾN TRÚC ===== -->
+<div class="band"><section id="mo-hinh" class="sec">
+  <p class="eyebrow">03 · Mô hình</p>
+  <h2>Kiến trúc của <span class="hl">ngôi nhà</span></h2>
+  <p class="lead">Một ngôi nhà nhỏ chia làm hai tầng: tầng dưới để làm việc và tiếp khách, tầng trên để nghỉ ngơi và đọc sách.</p>
+  <hr class="rule">
+
+  <div class="facts rv">
+    <div class="fact"><strong>Tháng 5/1958</strong>ngôi nhà được xây dựng</div>
+    <div class="fact"><strong>Gỗ thường, mái ngói</strong>giản dị và tiết kiệm</div>
+    <div class="fact"><strong>Hướng Đông Nam</strong>nhìn ra hồ nước</div>
+    <div class="fact"><strong>11 năm cuối đời</strong>Bác sống và làm việc tại đây</div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Chọn tầng">
+    <button class="tab" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true"><svg class="ic"><use href="#i-layers"/></svg>Tầng 1</button>
+    <button class="tab" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#i-layers"/></svg>Tầng 2</button>
+  </div>
+
+  <!-- Tầng 1 -->
+  <div class="panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+    <figure class="frame">
+      <div class="ph" data-name="images/tang-1.jpg"><img src="images/tang-1.jpg" alt="Tầng 1 của mô hình nhà sàn" loading="lazy" decoding="async"></div>
+      <figcaption>Mô hình · Tầng 1: không gian làm việc và tiếp khách</figcaption>
+    </figure>
+    <div class="cards">
+      <div class="card"><h4><svg class="ic"><use href="#i-users"/></svg>Họp và tiếp khách</h4><p>Giữa phòng đặt bộ bàn ghế lớn, nơi Bác họp Bộ Chính trị, làm việc với các cán bộ đầu ngành và tiếp đồng chí, bạn bè.</p></div>
+      <div class="card"><h4><svg class="ic"><use href="#i-layers"/></svg>Thoáng mát, không thưng vách</h4><p>Tầng dưới chỉ treo mành tre để gió lùa mát, gần gũi với khu vườn xung quanh.</p></div>
+      <div class="card"><h4><svg class="ic"><use href="#i-home"/></svg>Chỗ cho các cháu thiếu nhi</h4><p>Bệ xây quanh nhà làm ghế ngồi cho các cháu; bên cạnh có một bể cá vàng nhỏ.</p></div>
+    </div>
+  </div>
+
+  <!-- Tầng 2 -->
+  <div class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+    <figure class="frame">
+      <div class="ph" data-name="images/tang-2.jpg"><img src="images/tang-2.jpg" alt="Tầng 2 của mô hình nhà sàn" loading="lazy" decoding="async"></div>
+      <figcaption>Mô hình · Tầng 2: phòng ngủ và phòng làm việc</figcaption>
+    </figure>
+    <div class="cards">
+      <div class="card"><h4><svg class="ic"><use href="#i-home"/></svg>Phòng ngủ</h4><p>Một chiếc giường nhỏ mắc màn, gối trơn, chăn đơn. Cạnh gối có quạt lá cọ để dự phòng khi mất điện.</p></div>
+      <div class="card"><h4><svg class="ic"><use href="#i-book"/></svg>Phòng làm việc</h4><p>Chỉ có một bàn, một ghế và giá sách đựng tài liệu, sách báo, đủ cho công việc mỗi ngày.</p></div>
+      <div class="card"><h4><svg class="ic"><use href="#i-layers"/></svg>Giá sách làm vách ngăn</h4><p>Chiếc giá sách đặt ở giữa vừa ngăn đôi hai phòng, vừa phục vụ công việc của Người.</p></div>
+    </div>
+  </div>
+
+  <!-- Thông tin riêng của nhóm: sửa trực tiếp 3 dòng dưới đây -->
+  <div class="card mt rv"><h4>Về mô hình của nhóm</h4>
+    <dl><dt>Vật liệu: </dt><dd>Que gỗ, tăm, que đè lưỡi, tăm, bìa cacton, tấm fomex.</dd><dt>Tỉ lệ: </dt><dd>1/28</dd><dt>Thời gian thực hiện: </dt><dd>1 tuần</dd></dl>
+  </div>
+  <p class="src rv">Tư liệu: nhasanbacho.vn (Khu Di tích Chủ tịch Hồ Chí Minh tại Phủ Chủ tịch) và báo Tuổi Trẻ.</p>
+</section></div>
+
+<!-- ===== SECTION 04 – HÀNH TRÌNH ===== --> 
+<section id="hanh-trinh" class="sec">
+  <p class="eyebrow">04 · Hành trình</p>
+  <h2>Từ ý tưởng đến <span class="hl">mô hình</span></h2>
+  <p class="lead">Những công đoạn và khoảnh khắc làm việc nhóm đã tạo nên mô hình này.</p>
+  <hr class="rule">
+
+  <!-- Sửa tiêu đề và mô tả từng công đoạn cho đúng với nhóm -->
+  <ol class="steps rv">
+    <li><b>Tìm hiểu tư liệu</b><p> Các thành viên đã tích cực tìm hiểu, tham khảo các hình ảnh, trang báo về nhà sàn để có cái nhìn khách quan và thực tế về di tích.</p></li>
+    <li><b>Thiết kế, phác thảo</b><p> Nhóm đã sử dụng ứng dụng dựng 3D Blender để phác thảo chi tiết mô hình, canh tỉ lệ và kích thước hợp lý để tổng thể mô hình được hài hoà hơn.</p></li>
+    <li><b>Dựng mô hình</b><p> Sử dụng mô hình 3D để xây dựng mô hình và bám sát theo thực tế. Các chi tiết được làm thủ công một cách tỉ mỉ và khéo léo.</p></li>
+    <li><b>Hoàn thiện, trưng bày</b><p> Mô hình được tô điểm bằng màu sơn gỗ nâu đặc trưng, cùng với những chi tiết như ao cá và cây cối, làm nhấn mạnh phong cách giản dị của Bác. </p></li>
+  </ol>
+
+  <!-- GALLERY: data-full = ảnh lớn khi phóng to, data-cap = chú thích. Tên file ảnh: images/mo-hinh-01.jpg … -->
+  <div class="grid rv" aria-label="Bộ sưu tập ảnh">
+    <figure class="wide"><button type="button" data-full="images/mo-hinh-01.jpg" data-cap="Toàn cảnh mô hình"><span class="ph" style="display:block" data-name="images/mo-hinh-01.jpg"><img src="images/mo-hinh-01.jpg" alt="Toàn cảnh mô hình" loading="lazy" decoding="async"></span></button><figcaption>Toàn cảnh mô hình</figcaption></figure>
+    <figure><button type="button" data-full="images/mo-hinh-02.jpg" data-cap="Góc nhìn nghiêng"><span class="ph" style="display:block" data-name="images/mo-hinh-02.jpg"><img src="images/mo-hinh-02.jpg" alt="Góc nhìn nghiêng" loading="lazy" decoding="async"></span></button><figcaption>Góc nhìn nghiêng</figcaption></figure>
+    <figure><button type="button" data-full="images/mo-hinh-03.jpg" data-cap="Tầng 1"><span class="ph" style="display:block" data-name="images/mo-hinh-03.jpg"><img src="images/mo-hinh-03.jpg" alt="Tầng 1" loading="lazy" decoding="async"></span></button><figcaption>Tầng 1</figcaption></figure>
+    <figure><button type="button" data-full="images/mo-hinh-04.jpg" data-cap="Tầng 2"><span class="ph" style="display:block" data-name="images/mo-hinh-04.jpg"><img src="images/mo-hinh-04.jpg" alt="Tầng 2" loading="lazy" decoding="async"></span></button><figcaption>Tầng 2</figcaption></figure>
+    <figure><button type="button" data-full="images/mo-hinh-05.jpg" data-cap="Chi tiết mái"><span class="ph" style="display:block" data-name="images/mo-hinh-05.jpg"><img src="images/mo-hinh-05.jpg" alt="Chi tiết mái" loading="lazy" decoding="async"></span></button><figcaption>Chi tiết mái</figcaption></figure>
+    <figure><button type="button" data-full="images/mo-hinh-06.jpg" data-cap="Cận cảnh chi tiết"><span class="ph" style="display:block" data-name="images/mo-hinh-06.jpg"><img src="images/mo-hinh-06.jpg" alt="Cận cảnh chi tiết" loading="lazy" decoding="async"></span></button><figcaption>Cận cảnh chi tiết</figcaption></figure>
+    <figure><button type="button" data-full="images/mo-hinh-07.jpg" data-cap="Cả nhóm làm việc"><span class="ph" style="display:block" data-name="images/mo-hinh-07.jpg"><img src="images/mo-hinh-07.jpg" alt="Cả nhóm làm việc" loading="lazy" decoding="async"></span></button><figcaption>Cả nhóm làm việc</figcaption></figure>
+    <figure><button type="button" data-full="images/mo-hinh-08.jpg" data-cap="Khoảnh khắc hoàn thiện"><span class="ph" style="display:block" data-name="images/mo-hinh-08.jpg"><img src="images/mo-hinh-08.jpg" alt="Khoảnh khắc hoàn thiện" loading="lazy" decoding="async"></span></button><figcaption>Khoảnh khắc hoàn thiện</figcaption></figure>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== SECTION 05 – FOOTER ===== -->
+<footer class="foot">
+  <h2>Mô hình tái hiện “Dấu ấn Hồ Chí Minh - Sáng tạo từ lịch sử”</h2>
+  <p>Nhóm thực hiện: <span data-site="team">[Tên nhóm]</span></p>
+  <p>Lớp <span data-site="className">[Lớp]</span> · <span data-site="school">[Tên trường]</span></p>
+    <div class="members">
+    <h3>Thành viên thực hiện</h3>
+    <!-- Mỗi thành viên là 1 dòng <li>. Thừa thì xoá cả dòng, thiếu thì copy thêm 1 dòng -->
+    <ul>
+    <li><b>Nguyễn Hoàng Gia Phú</b><span>Leader, xây dựng</span></li>
+    <li><b>Nguyễn Hoài An</b><span>Thiết kế 3D, xây dựng</span></li>
+    <li><b>Chu Nguyễn Trung Nam</b><span>Vật liệu, xây dựng</span></li>
+    <li><b>Bùi Duy Linh</b><span>Xây dựng</span></li>
+    <li><b>Hà Minh Phúc</b><span>Xây dựng</span></li>
+   <li><b>Bùi Nguyễn Quốc Anh</b><span>Mã QR, Website, xây dựng</span></li>
+    </ul>
+  </div>
+  <p class="thanks">Chúng em xin chân thành cảm ơn quý thầy cô và các bạn đã ghé thăm gian trưng bày.</p>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lb" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+  <button class="lb__x" aria-label="Đóng"><svg class="ic"><use href="#i-x"/></svg></button>
+  <button class="lb__p" aria-label="Ảnh trước"><svg class="ic"><use href="#i-left"/></svg></button>
+  <button class="lb__n" aria-label="Ảnh sau"><svg class="ic"><use href="#i-right"/></svg></button>
+  <img alt="" hidden>
+  <p></p>
+</div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* 1. THÔNG TIN NHÓM – chỉ cần sửa ở đây */
+  const SITE = {className: "12TN10", school: "THPT TRUNG PHÚ" };
+  $$("[data-site]").forEach(e => e.textContent = SITE[e.dataset.site]);
+
+  /* HERO: có ảnh thật thì phủ lên tranh minh hoạ, chưa có thì giữ tranh */
+  const hero = $(".hero"), heroImg = $(".hero > img");
+  const heroOk = () => { heroImg.hidden = false; hero.classList.add("has-photo"); };
+  heroImg.addEventListener("load", heroOk);
+  if (heroImg.complete && heroImg.naturalWidth) heroOk();
+
+  /* 2. ẢNH CHỜ – nếu chưa có file ảnh thì hiện khung gạch đứt */
+  const missing = img => { img.hidden = true; img.closest(".ph").classList.add("is-missing"); };
+  $$(".ph img").forEach(img => {
+    img.addEventListener("error", () => missing(img));
+    if (img.complete && !img.naturalWidth) missing(img);
+  });
+
+  /* 3. TAB TẦNG 1 / TẦNG 2 */
+  const tabs = $$(".tab"), panels = $$(".panel");
+  const pick = i => tabs.forEach((t, j) => {
+    t.setAttribute("aria-selected", i === j);
+    t.tabIndex = i === j ? 0 : -1;
+    panels[j].hidden = i !== j;
+  });
+  tabs.forEach((t, i) => {
+    t.onclick = () => pick(i);
+    t.onkeydown = e => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const n = (i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+      pick(n); tabs[n].focus();
+    };
+  });
+
+  /* 4. MENU: tô sáng mục đang xem */
+  const links = $$(".nav a");
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle("on", a.hash === "#" + e.target.id));
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  $$("main section").forEach(s => spy.observe(s));
+
+  /* 5. HIỆN DẦN KHI CUỘN */
+  const reveal = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); reveal.unobserve(e.target); }
+  }), { threshold: .12 });
+  $$(".rv").forEach(e => reveal.observe(e));
+
+  /* 6. LIGHTBOX */
+  const items = $$(".grid button"), lb = $(".lb"), lbImg = $(".lb img"), lbCap = $(".lb p");
+  let cur = 0, last;
+  const show = i => {
+    cur = (i + items.length) % items.length;
+    const b = items[cur];
+    lbImg.hidden = false; lbImg.src = b.dataset.full; lbImg.alt = b.dataset.cap;
+    lbCap.textContent = `${b.dataset.cap} (${cur + 1}/${items.length})`;
+  };
+  lbImg.onerror = () => { lbImg.hidden = true; lbCap.textContent += ` · Chưa có ảnh: ${items[cur].dataset.full}`; };
+  const open = i => { last = document.activeElement; lb.classList.add("open"); document.body.style.overflow = "hidden"; show(i); $(".lb__x").focus(); };
+  const close = () => { lb.classList.remove("open"); document.body.style.overflow = ""; if (last) last.focus(); };
+  items.forEach((b, i) => b.onclick = () => open(i));
+  $(".lb__x").onclick = close;
+  $(".lb__p").onclick = () => show(cur - 1);
+  $(".lb__n").onclick = () => show(cur + 1);
+  lb.onclick = e => { if (e.target === lb) close(); };
+  addEventListener("keydown", e => {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    if (e.key === "ArrowLeft") show(cur - 1);
+    if (e.key === "ArrowRight") show(cur + 1);
+  });
+  let x0 = null; /* vuốt trái/phải để chuyển ảnh */
+  lb.addEventListener("touchstart", e => x0 = e.touches[0].clientX, { passive: true });
+  lb.addEventListener("touchend", e => {
+    if (x0 === null) return;
+    const d = e.changedTouches[0].clientX - x0;
+    if (Math.abs(d) > 50) show(cur + (d < 0 ? 1 : -1));
+    x0 = null;
+  });
+})();
+</script>
+</body>
+</html>
